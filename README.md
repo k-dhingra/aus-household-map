@@ -5,7 +5,7 @@ million households. It's a work in progress.
 
 **Live map:** https://k-dhingra.github.io/nsw-household-map/
 
-The page is a single self-contained file (about 53 MB), so it takes a few seconds to download. After that it runs
+The page is a single self-contained file (about 52 MB), so it takes a few seconds to download. After that it runs
 entirely in the browser.
 
 ## What it shows
@@ -16,7 +16,8 @@ number of bedrooms, tenure and weekly income band.
 
 It starts from the SA1 Census tables and shifts each address's odds using what the address itself suggests:
 the building it sits in, floor area per dwelling, whether it has a unit number, and land value. Households are
-then drawn from those odds, so the totals match the Census in every SA1.
+then drawn from those odds, so the totals match the Census in every SA1, and the dwellings and residents at each
+address add up to the Census count for its mesh block (the smallest Census area, which publishes only those two counts).
 
 Tap an address to see its odds. The bar is that address; the tick is the average across its SA1. Units in one building usually share a single map point; tapping it lists every address there, grouped by their odds. In the synthetic households view, tap a dot to see that household's drawn type, dwelling, bedrooms, tenure and income.
 
