@@ -5,8 +5,10 @@ An interactive map of modelled households for every residential address in Austr
 
 **Live map:** https://k-dhingra.github.io/aus-household-map/
 
-The page is about 140 MB in total. It is a small page plus binary data files that it downloads, so it takes a while to
-open. After that it runs entirely in the browser.
+The page opens with a light overview of about 13 MB: one real address for each small patch of ground, drawn in the
+same colours. Zoom in to suburb level and it loads every address for the area on screen in small tiles, and drops
+tiles you have moved away from. The basemap loads the same way. At close zoom every address and every synthetic
+household is there.
 
 ## What it shows
 
