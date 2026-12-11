@@ -18,9 +18,19 @@ number of bedrooms, tenure and weekly income band.
 
 It starts from the SA1 Census tables and shifts each address's odds using what the address itself suggests:
 the building it sits in, floor area per dwelling, whether it has a unit number, and the state's own property data,
-such as land value, land area and planning zone. Households are then drawn from those odds, so the totals match the Census in every SA1, and
-the dwellings and residents at each address add up to the Census count for its mesh block. The mesh block is the
-smallest Census area, and it publishes only those two counts.
+such as land value, land area and planning zone.
+
+It then anchors those odds to the mesh block, the smallest Census area and often a single street block. ABS
+TableBuilder Pro has mesh block counts of dwelling type, bedrooms and tenure, but the ABS adds random noise to small
+counts to protect privacy. Each mesh block moves toward its own counts only as far as the signal outweighs that noise
+(Empirical Bayes shrinkage), and the model then rescales so every SA1 total still matches the Census. The model checked
+each region by hiding some mesh blocks and testing whether their counts improved the fit. It uses dwelling type,
+bedrooms and tenure in the capital cities, South East Queensland, regional NSW, Victoria and Tasmania, and the ACT. It
+uses dwelling type only in the rest of Queensland and regional South Australia, and none of the three in regional
+Western Australia or the Northern Territory outside Darwin. Household type and income are not anchored to mesh blocks.
+
+Households are then drawn from those odds, so the totals match the Census in every SA1 and the number of households
+in each mesh block matches the Census count.
 
 Tap an address to see its odds. The bar is that address; the tick is the average across its SA1. Units in one building usually share a single map point; tapping it lists every address there, grouped by their odds. In the synthetic households view, tap a dot to see that household's drawn type, dwelling, bedrooms, tenure and income.
 
@@ -33,8 +43,8 @@ Sources are also listed in the map itself: click the up-arrow button in the bott
 
 ### National
 
-- ABS Census of Population and Housing 2021, General Community Profile and mesh block counts, © Commonwealth of
-  Australia (ABS), CC BY 4.0
+- ABS Census of Population and Housing 2021, General Community Profile, mesh block counts and TableBuilder Pro mesh
+  block tables (dwelling type, bedrooms, tenure), © Commonwealth of Australia (ABS), CC BY 4.0
 - Incorporates or developed using G-NAF © Geoscape Australia, licensed by the Commonwealth of Australia under the
   Open Geo-coded National Address File (G-NAF) End User Licence Agreement
 - ABS ASGS 2021 boundaries (SA1, mesh blocks, LGAs, states), CC BY 4.0
